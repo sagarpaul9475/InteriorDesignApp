@@ -1,0 +1,56 @@
+import { TailwindIndicator } from "../components/tailwind-indicator"
+import "./globals.css"
+
+import type { Metadata } from "next"
+import { Roboto } from "next/font/google"
+
+import ReduxProvider, {
+  QueryProvider,
+} from "@/utils/provider"
+
+import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin"
+import { extractRouterConfig } from "uploadthing/server"
+
+import { Toaster } from "@/components/ui/sonner"
+
+import { ourFileRouter } from "./api/uploadthing/core"
+import ExtraComponents from "./extra"
+
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["500"],
+})
+
+export const metadata: Metadata = {
+  title: "Interior Design | Home",
+  description:
+    "Interior Design Shots, Get Inspired By Other Designers",
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en">
+      <body className={roboto.className}>
+        <QueryProvider>
+          <ReduxProvider>
+            {children}
+
+            <ExtraComponents />
+          </ReduxProvider>
+        </QueryProvider>
+
+        <Toaster />
+
+        <NextSSRPlugin
+          routerConfig={extractRouterConfig(ourFileRouter)}
+        />
+
+        <TailwindIndicator />
+      </body>
+    </html>
+  )
+}
